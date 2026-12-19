@@ -67,3 +67,7 @@ python3 memory-skill/scripts/memory.py init
 - P2 门禁：`review --semantic` 用本地 `bge-m3` 对规则“条件 + 动作”做语义冲突检测；`evaluate_gates.py` 输出 `gate-report.json/.md`（覆盖率、anchor 幻觉率、冲突检出率）；
 - P3 门禁：`check-answer --semantic` 校验引用支撑度；`gate` 统一编排四类检查；`gate-config.json` 阈值化门禁（`evaluate_gates.py --check` 失败退出 2）；
 - 详细操作规则见 `memory-skill/SKILL.md`。
+
+## License
+
+MIT — see [LICENSE](LICENSE).
