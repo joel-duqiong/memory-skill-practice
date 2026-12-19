@@ -1,0 +1,124 @@
+{
+  "generated_at": "2026-12-19T05:08:51+00:00",
+  "corpus": {
+    "path": "~/prompts/prompts",
+    "files": 109,
+    "assets": 109,
+    "assets_with_chunks": 97,
+    "top_categories": [
+      [
+        "data-ai/ai-agents",
+        51
+      ],
+      [
+        "testing/automation",
+        10
+      ],
+      [
+        "development/architecture",
+        6
+      ],
+      [
+        "testing/quality-analysis",
+        6
+      ],
+      [
+        "data-ai/llm",
+        5
+      ],
+      [
+        "testing/test-design",
+        3
+      ],
+      [
+        "design/ui-ux",
+        2
+      ],
+      [
+        "diagrams/diagram-design",
+        2
+      ],
+      [
+        "learning-research/knowledge-management",
+        2
+      ],
+      [
+        "learning-research/research",
+        2
+      ]
+    ]
+  },
+  "method": "REAL-ONLY proxy labels: claim = real prose sentence from an asset; positive evidence = best lexically overlapping chunk (Jaccard >= min_overlap) from the same asset (not containing the sentence); negative evidence = best lexically overlapping chunk from another asset in the same category (hard negative).",
+  "pairs": {
+    "positives": 161,
+    "negatives": 161,
+    "claims_per_asset": 3,
+    "min_overlap": 0.08,
+    "embedding_model": "bge-m3",
+    "embed_seconds": 17.24
+  },
+  "distributions": {
+    "positive": {
+      "count": 161,
+      "min": 0.5815,
+      "p10": 0.6692,
+      "p25": 0.7267,
+      "median": 0.8147,
+      "p75": 0.891,
+      "p90": 0.929,
+      "max": 0.9968
+    },
+    "negative": {
+      "count": 161,
+      "min": 0.4003,
+      "p10": 0.4997,
+      "p25": 0.5396,
+      "median": 0.6039,
+      "p75": 0.6514,
+      "p90": 0.7024,
+      "max": 0.8332
+    }
+  },
+  "thresholds": {
+    "recommended": {
+      "low": 0.58,
+      "weak": 0.7
+    },
+    "previous": {
+      "low": 0.45,
+      "weak": 0.6
+    },
+    "selection_rule": "low = largest threshold keeping positive error rate <= 1% (maximizes negatives flagged as low support); weak = largest threshold keeping positive pass rate >= 80% (minimizes hard negatives silently passing); selected weak=0.7, F1=0.8387, precision=0.8725, recall=0.8075.",
+    "selection_detail": {
+      "weak": 0.7,
+      "tp": 130,
+      "fn": 31,
+      "fp": 19,
+      "precision": 0.8725,
+      "recall": 0.8075,
+      "f1": 0.8387
+    }
+  },
+  "metrics": {
+    "recommended": {
+      "positive_error_rate": 0.0,
+      "positive_weak_rate": 0.1925,
+      "positive_pass_rate": 0.8075,
+      "negative_error_rate": 0.4099,
+      "negative_weak_rate": 0.472,
+      "negative_pass_rate": 0.118
+    },
+    "previous": {
+      "positive_error_rate": 0.0,
+      "positive_weak_rate": 0.0124,
+      "positive_pass_rate": 0.9876,
+      "negative_error_rate": 0.0311,
+      "negative_weak_rate": 0.4534,
+      "negative_pass_rate": 0.5155
+    }
+  },
+  "examples_included": false,
+  "examples": {
+    "note": "Raw corpus examples omitted (public-safe default). Use --include-examples locally for review only."
+  }
+}

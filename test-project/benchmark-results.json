@@ -1,0 +1,587 @@
+{
+  "benchmark": "synthetic local memory recall benchmark (self-authored)",
+  "scope": "project:benchmark",
+  "facts": 22,
+  "queries": 28,
+  "query_categories": {
+    "lexical": 12,
+    "semantic": 16
+  },
+  "embedding_model": "bge-m3 (Ollama /api/embed)",
+  "embed_backfill_seconds": 0.7,
+  "avg_recall_latency_ms": {
+    "lexical": 49.0,
+    "hybrid": 109.8
+  },
+  "overall": {
+    "lexical": {
+      "n": 28,
+      "recall@1": 0.5,
+      "recall@3": 0.5,
+      "recall@5": 0.5,
+      "mrr": 0.5
+    },
+    "hybrid": {
+      "n": 28,
+      "recall@1": 0.893,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.94
+    }
+  },
+  "by_category": {
+    "lexical": {
+      "lexical": {
+        "n": 12,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "n": 12,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      }
+    },
+    "semantic": {
+      "lexical": {
+        "n": 16,
+        "recall@1": 0.125,
+        "recall@3": 0.125,
+        "recall@5": 0.125,
+        "mrr": 0.125
+      },
+      "hybrid": {
+        "n": 16,
+        "recall@1": 0.812,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.896
+      }
+    }
+  },
+  "details": [
+    {
+      "query": "Alice 回答风格",
+      "category": "lexical",
+      "target": "F-e1ae99a1db82",
+      "lexical_ids": [
+        "F-e1ae99a1db82",
+        "F-e0d9f456b61e",
+        "F-6c206aac28b4",
+        "F-7c67def7ffc8"
+      ],
+      "hybrid_ids": [
+        "F-e1ae99a1db82",
+        "F-e0d9f456b61e",
+        "F-7c67def7ffc8",
+        "F-6c206aac28b4",
+        "F-5e2f2ec22afb"
+      ],
+      "lexical_rank": 1,
+      "hybrid_rank": 1,
+      "lexical_top": "Alice 偏好简洁回答，先给结论",
+      "hybrid_top": "Alice 偏好简洁回答，先给结论"
+    },
+    {
+      "query": "Bob 测试",
+      "category": "lexical",
+      "target": "F-5e2f2ec22afb",
+      "lexical_ids": [
+        "F-5e2f2ec22afb",
+        "F-b84f14b5c71e",
+        "F-9b3592511f15",
+        "F-9c11646b8f12",
+        "F-cd402d4ef47e"
+      ],
+      "hybrid_ids": [
+        "F-5e2f2ec22afb",
+        "F-9b3592511f15",
+        "F-9c11646b8f12",
+        "F-b84f14b5c71e",
+        "F-cd402d4ef47e"
+      ],
+      "lexical_rank": 1,
+      "hybrid_rank": 1,
+      "lexical_top": "Bob 喜欢先写测试再写代码",
+      "hybrid_top": "Bob 喜欢先写测试再写代码"
+    },
+    {
+      "query": "SQLite",
+      "category": "lexical",
+      "target": "F-b84f14b5c71e",
+      "lexical_ids": [
+        "F-b84f14b5c71e"
+      ],
+      "hybrid_ids": [
+        "F-b84f14b5c71e",
+        "F-7a671d60b832",
+        "F-d43ee1bd38c5",
+        "F-07492ae82250",
+        "F-cd402d4ef47e"
+      ],
+      "lexical_rank": 1,
+      "hybrid_rank": 1,
+      "lexical_top": "Bob 决定采用 SQLite 作为本地存储",
+      "hybrid_top": "Bob 决定采用 SQLite 作为本地存储"
+    },
+    {
+      "query": "回滚脚本",
+      "category": "lexical",
+      "target": "F-d43ee1bd38c5",
+      "lexical_ids": [
+        "F-d43ee1bd38c5"
+      ],
+      "hybrid_ids": [
+        "F-d43ee1bd38c5",
+        "F-dcee6e00cdb2",
+        "F-cd402d4ef47e",
+        "F-30f0e0247684",
+        "F-07492ae82250"
+      ],
+      "lexical_rank": 1,
+      "hybrid_rank": 1,
+      "lexical_top": "发布前先执行数据库迁移并检查回滚脚本",
+      "hybrid_top": "发布前先执行数据库迁移并检查回滚脚本"
+    },
+    {
+      "query": "花生过敏",
+      "category": "lexical",
+      "target": "F-9c11646b8f12",
+      "lexical_ids": [
+        "F-9c11646b8f12"
+      ],
+      "hybrid_ids": [
+        "F-9c11646b8f12",
+        "F-e1ae99a1db82",
+        "F-a51a5eba685b",
+        "F-e0d9f456b61e",
+        "F-07492ae82250"
+      ],
+      "lexical_rank": 1,
+      "hybrid_rank": 1,
+      "lexical_top": "Bob 对花生过敏",
+      "hybrid_top": "Bob 对花生过敏"
+    },
+    {
+      "query": "PostgreSQL",
+      "category": "lexical",
+      "target": "F-7a671d60b832",
+      "lexical_ids": [
+        "F-7a671d60b832"
+      ],
+      "hybrid_ids": [
+        "F-7a671d60b832",
+        "F-b84f14b5c71e",
+        "F-d43ee1bd38c5",
+        "F-a51a5eba685b",
+        "F-dcee6e00cdb2"
+      ],
+      "lexical_rank": 1,
+      "hybrid_rank": 1,
+      "lexical_top": "项目使用 PostgreSQL 16，主库位于法兰克福",
+      "hybrid_top": "项目使用 PostgreSQL 16，主库位于法兰克福"
+    },
+    {
+      "query": "评审会 几点",
+      "category": "lexical",
+      "target": "F-320744811863",
+      "lexical_ids": [
+        "F-320744811863"
+      ],
+      "hybrid_ids": [
+        "F-320744811863",
+        "F-28ee0fff0f6c",
+        "F-36c2c9474e7a",
+        "F-cd402d4ef47e",
+        "F-60429bcdae4e"
+      ],
+      "lexical_rank": 1,
+      "hybrid_rank": 1,
+      "lexical_top": "每周迭代评审会安排在周三上午 10 点",
+      "hybrid_top": "每周迭代评审会安排在周三上午 10 点"
+    },
+    {
+      "query": "缓存 过期时间",
+      "category": "lexical",
+      "target": "F-07492ae82250",
+      "lexical_ids": [
+        "F-07492ae82250"
+      ],
+      "hybrid_ids": [
+        "F-07492ae82250",
+        "F-34ddbc416793",
+        "F-cd402d4ef47e",
+        "F-36c2c9474e7a",
+        "F-a51a5eba685b"
+      ],
+      "lexical_rank": 1,
+      "hybrid_rank": 1,
+      "lexical_top": "缓存使用 Redis 7，默认过期时间 10 分钟",
+      "hybrid_top": "缓存使用 Redis 7，默认过期时间 10 分钟"
+    },
+    {
+      "query": "Token Cookie",
+      "category": "lexical",
+      "target": "F-a51a5eba685b",
+      "lexical_ids": [
+        "F-a51a5eba685b"
+      ],
+      "hybrid_ids": [
+        "F-a51a5eba685b",
+        "F-dcee6e00cdb2",
+        "F-30f0e0247684",
+        "F-cd402d4ef47e",
+        "F-07492ae82250"
+      ],
+      "lexical_rank": 1,
+      "hybrid_rank": 1,
+      "lexical_top": "日志中禁止打印 Token 或 Cookie",
+      "hybrid_top": "日志中禁止打印 Token 或 Cookie"
+    },
+    {
+      "query": "Vim 键位",
+      "category": "lexical",
+      "target": "F-7c67def7ffc8",
+      "lexical_ids": [
+        "F-7c67def7ffc8"
+      ],
+      "hybrid_ids": [
+        "F-7c67def7ffc8",
+        "F-0359bd160ac8",
+        "F-dcee6e00cdb2",
+        "F-b84f14b5c71e",
+        "F-a51a5eba685b"
+      ],
+      "lexical_rank": 1,
+      "hybrid_rank": 1,
+      "lexical_top": "Alice 使用 Vim 键位",
+      "hybrid_top": "Alice 使用 Vim 键位"
+    },
+    {
+      "query": "周报 提交",
+      "category": "lexical",
+      "target": "F-36c2c9474e7a",
+      "lexical_ids": [
+        "F-36c2c9474e7a"
+      ],
+      "hybrid_ids": [
+        "F-36c2c9474e7a",
+        "F-320744811863",
+        "F-28ee0fff0f6c",
+        "F-60429bcdae4e",
+        "F-d43ee1bd38c5"
+      ],
+      "lexical_rank": 1,
+      "hybrid_rank": 1,
+      "lexical_top": "周报每周五下午 5 点前提交",
+      "hybrid_top": "周报每周五下午 5 点前提交"
+    },
+    {
+      "query": "深色主题",
+      "category": "lexical",
+      "target": "F-e0d9f456b61e",
+      "lexical_ids": [
+        "F-e0d9f456b61e"
+      ],
+      "hybrid_ids": [
+        "F-e0d9f456b61e",
+        "F-e1ae99a1db82",
+        "F-7a671d60b832",
+        "F-7c67def7ffc8",
+        "F-0359bd160ac8"
+      ],
+      "lexical_rank": 1,
+      "hybrid_rank": 1,
+      "lexical_top": "Alice 偏好深色主题",
+      "hybrid_top": "Alice 偏好深色主题"
+    },
+    {
+      "query": "数据库选型定了吗？",
+      "category": "semantic",
+      "target": "F-b84f14b5c71e",
+      "lexical_ids": [
+        "F-d43ee1bd38c5"
+      ],
+      "hybrid_ids": [
+        "F-d43ee1bd38c5",
+        "F-b84f14b5c71e",
+        "F-7a671d60b832",
+        "F-5bbace96137f",
+        "F-320744811863"
+      ],
+      "lexical_rank": null,
+      "hybrid_rank": 2,
+      "lexical_top": "发布前先执行数据库迁移并检查回滚脚本",
+      "hybrid_top": "发布前先执行数据库迁移并检查回滚脚本"
+    },
+    {
+      "query": "部署前需要做哪些准备？",
+      "category": "semantic",
+      "target": "F-d43ee1bd38c5",
+      "lexical_ids": [
+        "F-60429bcdae4e"
+      ],
+      "hybrid_ids": [
+        "F-d43ee1bd38c5",
+        "F-60429bcdae4e",
+        "F-cd402d4ef47e",
+        "F-5bbace96137f",
+        "F-36c2c9474e7a"
+      ],
+      "lexical_rank": null,
+      "hybrid_rank": 1,
+      "lexical_top": "生产发布需要两位负责人审批",
+      "hybrid_top": "发布前先执行数据库迁移并检查回滚脚本"
+    },
+    {
+      "query": "什么时候不能上线？",
+      "category": "semantic",
+      "target": "F-28ee0fff0f6c",
+      "lexical_ids": [],
+      "hybrid_ids": [
+        "F-28ee0fff0f6c",
+        "F-d43ee1bd38c5",
+        "F-36c2c9474e7a",
+        "F-cd402d4ef47e",
+        "F-07492ae82250"
+      ],
+      "lexical_rank": null,
+      "hybrid_rank": 1,
+      "lexical_top": null,
+      "hybrid_top": "团队周五下午不安排发布"
+    },
+    {
+      "query": "客户遇到问题找谁处理？",
+      "category": "semantic",
+      "target": "F-5bbace96137f",
+      "lexical_ids": [],
+      "hybrid_ids": [
+        "F-5bbace96137f",
+        "F-60429bcdae4e",
+        "F-36c2c9474e7a",
+        "F-320744811863",
+        "F-28ee0fff0f6c"
+      ],
+      "lexical_rank": null,
+      "hybrid_rank": 1,
+      "lexical_top": null,
+      "hybrid_top": "客服工单要先分类再升级给二线"
+    },
+    {
+      "query": "她常住哪座城市？",
+      "category": "semantic",
+      "target": "F-6c206aac28b4",
+      "lexical_ids": [],
+      "hybrid_ids": [
+        "F-6c206aac28b4",
+        "F-e0d9f456b61e",
+        "F-e1ae99a1db82",
+        "F-7c67def7ffc8",
+        "F-7a671d60b832"
+      ],
+      "lexical_rank": null,
+      "hybrid_rank": 1,
+      "lexical_top": null,
+      "hybrid_top": "Alice 住在杭州"
+    },
+    {
+      "query": "哪些食物不能碰？",
+      "category": "semantic",
+      "target": "F-9c11646b8f12",
+      "lexical_ids": [],
+      "hybrid_ids": [
+        "F-a51a5eba685b",
+        "F-9c11646b8f12",
+        "F-30f0e0247684",
+        "F-28ee0fff0f6c"
+      ],
+      "lexical_rank": null,
+      "hybrid_rank": 2,
+      "lexical_top": null,
+      "hybrid_top": "日志中禁止打印 Token 或 Cookie"
+    },
+    {
+      "query": "生产环境的数据用哪个数据库？",
+      "category": "semantic",
+      "target": "F-7a671d60b832",
+      "lexical_ids": [
+        "F-d43ee1bd38c5",
+        "F-60429bcdae4e",
+        "F-cd402d4ef47e"
+      ],
+      "hybrid_ids": [
+        "F-d43ee1bd38c5",
+        "F-b84f14b5c71e",
+        "F-7a671d60b832",
+        "F-60429bcdae4e",
+        "F-cd402d4ef47e"
+      ],
+      "lexical_rank": null,
+      "hybrid_rank": 3,
+      "lexical_top": "发布前先执行数据库迁移并检查回滚脚本",
+      "hybrid_top": "发布前先执行数据库迁移并检查回滚脚本"
+    },
+    {
+      "query": "服务端出错时响应体长什么样？",
+      "category": "semantic",
+      "target": "F-30f0e0247684",
+      "lexical_ids": [],
+      "hybrid_ids": [
+        "F-30f0e0247684",
+        "F-07492ae82250",
+        "F-d43ee1bd38c5",
+        "F-cd402d4ef47e",
+        "F-5bbace96137f"
+      ],
+      "lexical_rank": null,
+      "hybrid_rank": 1,
+      "lexical_top": null,
+      "hybrid_top": "接口错误统一返回 JSON: {code, message}"
+    },
+    {
+      "query": "团队同步会议定在什么时候？",
+      "category": "semantic",
+      "target": "F-320744811863",
+      "lexical_ids": [
+        "F-320744811863",
+        "F-28ee0fff0f6c"
+      ],
+      "hybrid_ids": [
+        "F-320744811863",
+        "F-28ee0fff0f6c",
+        "F-36c2c9474e7a",
+        "F-cd402d4ef47e",
+        "F-60429bcdae4e"
+      ],
+      "lexical_rank": 1,
+      "hybrid_rank": 1,
+      "lexical_top": "每周迭代评审会安排在周三上午 10 点",
+      "hybrid_top": "每周迭代评审会安排在周三上午 10 点"
+    },
+    {
+      "query": "UI 稿都归档在哪个工具里？",
+      "category": "semantic",
+      "target": "F-0359bd160ac8",
+      "lexical_ids": [],
+      "hybrid_ids": [
+        "F-0359bd160ac8",
+        "F-36c2c9474e7a",
+        "F-b84f14b5c71e",
+        "F-d43ee1bd38c5",
+        "F-30f0e0247684"
+      ],
+      "lexical_rank": null,
+      "hybrid_rank": 1,
+      "lexical_top": null,
+      "hybrid_top": "设计文档统一放在 Notion 的 Design 空间"
+    },
+    {
+      "query": "发版前要谁签字？",
+      "category": "semantic",
+      "target": "F-60429bcdae4e",
+      "lexical_ids": [],
+      "hybrid_ids": [
+        "F-60429bcdae4e",
+        "F-36c2c9474e7a",
+        "F-28ee0fff0f6c",
+        "F-d43ee1bd38c5",
+        "F-a51a5eba685b"
+      ],
+      "lexical_rank": null,
+      "hybrid_rank": 1,
+      "lexical_top": null,
+      "hybrid_top": "生产发布需要两位负责人审批"
+    },
+    {
+      "query": "敏感信息能不能写进运行记录？",
+      "category": "semantic",
+      "target": "F-a51a5eba685b",
+      "lexical_ids": [],
+      "hybrid_ids": [
+        "F-a51a5eba685b",
+        "F-d43ee1bd38c5",
+        "F-34ddbc416793",
+        "F-cd402d4ef47e",
+        "F-b84f14b5c71e"
+      ],
+      "lexical_rank": null,
+      "hybrid_rank": 1,
+      "lexical_top": null,
+      "hybrid_top": "日志中禁止打印 Token 或 Cookie"
+    },
+    {
+      "query": "历史记录多久清理一次？",
+      "category": "semantic",
+      "target": "F-34ddbc416793",
+      "lexical_ids": [],
+      "hybrid_ids": [
+        "F-34ddbc416793",
+        "F-07492ae82250",
+        "F-cd402d4ef47e",
+        "F-36c2c9474e7a",
+        "F-a51a5eba685b"
+      ],
+      "lexical_rank": null,
+      "hybrid_rank": 1,
+      "lexical_top": null,
+      "hybrid_top": "日志保留 90 天后自动删除"
+    },
+    {
+      "query": "页面层用了哪些框架？",
+      "category": "semantic",
+      "target": "F-dcee6e00cdb2",
+      "lexical_ids": [],
+      "hybrid_ids": [
+        "F-dcee6e00cdb2",
+        "F-0359bd160ac8",
+        "F-7a671d60b832",
+        "F-d43ee1bd38c5",
+        "F-30f0e0247684"
+      ],
+      "lexical_rank": null,
+      "hybrid_rank": 1,
+      "lexical_top": null,
+      "hybrid_top": "前端使用 React 和 TypeScript"
+    },
+    {
+      "query": "工作总结最晚何时提交？",
+      "category": "semantic",
+      "target": "F-36c2c9474e7a",
+      "lexical_ids": [
+        "F-36c2c9474e7a"
+      ],
+      "hybrid_ids": [
+        "F-36c2c9474e7a",
+        "F-28ee0fff0f6c",
+        "F-320744811863",
+        "F-34ddbc416793",
+        "F-60429bcdae4e"
+      ],
+      "lexical_rank": 1,
+      "hybrid_rank": 1,
+      "lexical_top": "周报每周五下午 5 点前提交",
+      "hybrid_top": "周报每周五下午 5 点前提交"
+    },
+    {
+      "query": "界面外观她倾向哪种？",
+      "category": "semantic",
+      "target": "F-e0d9f456b61e",
+      "lexical_ids": [],
+      "hybrid_ids": [
+        "F-e0d9f456b61e",
+        "F-e1ae99a1db82",
+        "F-7c67def7ffc8",
+        "F-5e2f2ec22afb",
+        "F-dcee6e00cdb2"
+      ],
+      "lexical_rank": null,
+      "hybrid_rank": 1,
+      "lexical_top": null,
+      "hybrid_top": "Alice 偏好深色主题"
+    }
+  ]
+}

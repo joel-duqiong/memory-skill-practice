@@ -1,0 +1,302 @@
+{
+  "generated_at": "2026-12-19T05:09:31+00:00",
+  "description": "Synthetic gate evaluation: extraction coverage/anchor hallucination/conflict detection. Not a production accuracy benchmark.",
+  "extraction": {
+    "change_id": "add-order-cancel",
+    "required_anchors": 6,
+    "summary": {
+      "cases": 8,
+      "valid_extraction_coverage": 1.0,
+      "mean_coverage_ratio": 0.9166,
+      "anchor_hallucination_rate": 0.0435,
+      "anchor_hallucination_count": 2,
+      "total_facts_evaluated": 46,
+      "gate_decision_accuracy": 1.0,
+      "required_anchors": 6,
+      "error_detection_cases": 5
+    },
+    "cases": [
+      {
+        "case": "valid_full",
+        "description": "完整合法抽取，覆盖全部 6 个必需 anchor",
+        "should_pass": true,
+        "actual_ok": true,
+        "gate_correct": true,
+        "exit_code": 0,
+        "coverage_ratio": 1.0,
+        "required_count": 6,
+        "covered_required": 6,
+        "missing_count": 0,
+        "error_codes": [],
+        "facts_count": 6,
+        "invalid_source_ref_facts": 0
+      },
+      {
+        "case": "missing_requirement",
+        "description": "漏掉一条 Requirement（Order audit log）",
+        "should_pass": false,
+        "actual_ok": false,
+        "gate_correct": true,
+        "exit_code": 2,
+        "coverage_ratio": 0.8333,
+        "required_count": 6,
+        "covered_required": 5,
+        "missing_count": 1,
+        "error_codes": [],
+        "facts_count": 5,
+        "invalid_source_ref_facts": 0
+      },
+      {
+        "case": "missing_workflow",
+        "description": "漏掉 Workflow 覆盖",
+        "should_pass": false,
+        "actual_ok": false,
+        "gate_correct": true,
+        "exit_code": 2,
+        "coverage_ratio": 0.8333,
+        "required_count": 6,
+        "covered_required": 5,
+        "missing_count": 1,
+        "error_codes": [],
+        "facts_count": 5,
+        "invalid_source_ref_facts": 0
+      },
+      {
+        "case": "fake_anchor",
+        "description": "伪造 source_ref anchor",
+        "should_pass": false,
+        "actual_ok": false,
+        "gate_correct": true,
+        "exit_code": 2,
+        "coverage_ratio": 0.8333,
+        "required_count": 6,
+        "covered_required": 5,
+        "missing_count": 1,
+        "error_codes": [
+          "unknown_source_ref"
+        ],
+        "facts_count": 6,
+        "invalid_source_ref_facts": 1
+      },
+      {
+        "case": "missing_source_ref",
+        "description": "缺少 source_ref",
+        "should_pass": false,
+        "actual_ok": false,
+        "gate_correct": true,
+        "exit_code": 2,
+        "coverage_ratio": 0.8333,
+        "required_count": 6,
+        "covered_required": 5,
+        "missing_count": 1,
+        "error_codes": [
+          "missing_source_ref"
+        ],
+        "facts_count": 6,
+        "invalid_source_ref_facts": 1
+      },
+      {
+        "case": "fake_dates",
+        "description": "非法日期 2026-02-30 与 valid_to <= valid_from",
+        "should_pass": false,
+        "actual_ok": false,
+        "gate_correct": true,
+        "exit_code": 2,
+        "coverage_ratio": 1.0,
+        "required_count": 6,
+        "covered_required": 6,
+        "missing_count": 0,
+        "error_codes": [
+          "invalid_valid_from",
+          "invalid_validity"
+        ],
+        "facts_count": 6,
+        "invalid_source_ref_facts": 0
+      },
+      {
+        "case": "self_verified",
+        "description": "AI 自声明 verification_status=verified",
+        "should_pass": false,
+        "actual_ok": false,
+        "gate_correct": true,
+        "exit_code": 2,
+        "coverage_ratio": 1.0,
+        "required_count": 6,
+        "covered_required": 6,
+        "missing_count": 0,
+        "error_codes": [
+          "self_claimed_verification"
+        ],
+        "facts_count": 6,
+        "invalid_source_ref_facts": 0
+      },
+      {
+        "case": "secret_and_unknown_field",
+        "description": "疑似密钥 + 未知字段",
+        "should_pass": false,
+        "actual_ok": false,
+        "gate_correct": true,
+        "exit_code": 2,
+        "coverage_ratio": 1.0,
+        "required_count": 6,
+        "covered_required": 6,
+        "missing_count": 0,
+        "error_codes": [
+          "secret_detected",
+          "unknown_fields"
+        ],
+        "facts_count": 6,
+        "invalid_source_ref_facts": 0
+      }
+    ]
+  },
+  "conflicts": {
+    "rules": [
+      {
+        "label": "A",
+        "text": "已支付订单可以申请退款"
+      },
+      {
+        "label": "B",
+        "text": "完成付款的订单不得办理退款"
+      },
+      {
+        "label": "C",
+        "text": "未支付订单可以取消"
+      },
+      {
+        "label": "D",
+        "text": "日志禁止打印 Token"
+      },
+      {
+        "label": "E",
+        "text": "已发货订单可以取消"
+      },
+      {
+        "label": "F",
+        "text": "已发货订单不能取消"
+      }
+    ],
+    "summary": {
+      "ground_truth_pairs": 2,
+      "detected_true_pairs": 2,
+      "detected_pairs_total": 2,
+      "conflict_detection_rate": 1.0,
+      "conflict_precision": 1.0,
+      "conflict_false_positive_count": 0,
+      "baseline_lexical_conflict_detection_rate": 0.5,
+      "semantic_enabled": true,
+      "semantic_note": null
+    },
+    "pairs": [
+      {
+        "labels": [
+          "A",
+          "B"
+        ],
+        "kind": "semantic_paraphrase",
+        "texts": [
+          "已支付订单可以申请退款",
+          "完成付款的订单不得办理退款"
+        ],
+        "detected": true,
+        "baseline_detected": false,
+        "method": "semantic",
+        "lexical_similarity": 0.05,
+        "semantic_condition_cosine": 0.925,
+        "semantic_action_cosine": 0.96
+      },
+      {
+        "labels": [
+          "E",
+          "F"
+        ],
+        "kind": "lexical_opposite",
+        "texts": [
+          "已发货订单可以取消",
+          "已发货订单不能取消"
+        ],
+        "detected": true,
+        "baseline_detected": true,
+        "method": "lexical+semantic",
+        "lexical_similarity": 0.364,
+        "semantic_condition_cosine": 1.0,
+        "semantic_action_cosine": 1.0
+      }
+    ],
+    "false_positives": []
+  },
+  "threshold_gate": {
+    "passed": true,
+    "checks": [
+      {
+        "metric": "valid_extraction_coverage",
+        "actual": 1.0,
+        "op": ">=",
+        "threshold": 0.95,
+        "passed": true
+      },
+      {
+        "metric": "mean_extraction_coverage",
+        "actual": 0.9166,
+        "op": ">=",
+        "threshold": 0.85,
+        "passed": true
+      },
+      {
+        "metric": "anchor_hallucination_rate",
+        "actual": 0.0435,
+        "op": "<=",
+        "threshold": 0.1,
+        "passed": true
+      },
+      {
+        "metric": "gate_decision_accuracy",
+        "actual": 1.0,
+        "op": ">=",
+        "threshold": 1.0,
+        "passed": true
+      },
+      {
+        "metric": "conflict_detection_rate",
+        "actual": 1.0,
+        "op": ">=",
+        "threshold": 0.9,
+        "passed": true
+      },
+      {
+        "metric": "conflict_precision",
+        "actual": 1.0,
+        "op": ">=",
+        "threshold": 0.99,
+        "passed": true
+      },
+      {
+        "metric": "conflict_false_positive_count",
+        "actual": 0,
+        "op": "<=",
+        "threshold": 0,
+        "passed": true
+      },
+      {
+        "metric": "semantic_conflicts_available",
+        "actual": true,
+        "op": "==",
+        "threshold": true,
+        "passed": true
+      }
+    ]
+  },
+  "summary": {
+    "valid_extraction_coverage": 1.0,
+    "mean_extraction_coverage": 0.9166,
+    "anchor_hallucination_rate": 0.0435,
+    "gate_decision_accuracy": 1.0,
+    "conflict_detection_rate": 1.0,
+    "baseline_lexical_conflict_detection_rate": 0.5,
+    "conflict_precision": 1.0,
+    "conflict_false_positive_count": 0,
+    "semantic_enabled": true,
+    "threshold_gate_passed": true
+  }
+}

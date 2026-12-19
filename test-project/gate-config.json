@@ -1,0 +1,12 @@
+{
+  "require_semantic_conflicts": true,
+  "thresholds": {
+    "valid_extraction_coverage": { "min": 0.95 },
+    "mean_extraction_coverage": { "min": 0.85 },
+    "anchor_hallucination_rate": { "max": 0.10 },
+    "gate_decision_accuracy": { "min": 1.0 },
+    "conflict_detection_rate": { "min": 0.90 },
+    "conflict_precision": { "min": 0.99 },
+    "conflict_false_positive_count": { "max": 0 }
+  }
+}
